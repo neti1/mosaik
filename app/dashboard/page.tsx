@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Sidebar } from '../components/Sidebar';
-import { Header } from '../components/Header';
 
 export default function DashboardPage() {
   const [user, setUser] = useState({ name: '', email: '' });
@@ -32,20 +30,15 @@ export default function DashboardPage() {
   // Show loading state until mounted to prevent hydration mismatch
   if (!mounted || loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
+      <div className="flex items-center justify-center min-h-[60vh]">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <Sidebar />
-      <Header />
-      
-      {/* Main Content - offset for sidebar and header */}
-      <main className="ml-64 mt-16 p-6">
-        {/* Overview cards inspired by your first tab screenshot (not pixel-perfect) */}
+    <>
+      {/* Overview cards inspired by your first tab screenshot (not pixel-perfect) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
           {[
             { title: 'Projekte', left: '0 In Bearbeitung', right: '0 Überfällig', from: 'from-indigo-500', to: 'to-sky-400', icon: 'P' },
@@ -96,8 +89,7 @@ export default function DashboardPage() {
             </div>
           ))}
         </div>
-      </main>
-    </div>
+    </>
   );
 }
 
