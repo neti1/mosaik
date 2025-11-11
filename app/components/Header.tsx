@@ -54,7 +54,7 @@ export function Header() {
 
         {/* Mosaik Logo/Icon */}
         <div className="w-8 h-8 bg-gradient-to-br from-teal-400 to-blue-600 rounded-lg flex items-center justify-center">
-          <span className="text-white font-bold text-sm">M</span>
+          <span className="text-white font-bold text-sm">s</span>
         </div>
       </div>
     </header>

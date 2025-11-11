@@ -1,3 +1,4 @@
+
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
@@ -17,10 +18,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<{ email: string; name: string } | null>(null);
   const [loading, setLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
 
   useEffect(() => {
+    // Mark as mounted to prevent hydration mismatch
+    setMounted(true);
+    
     // Check authentication status on mount
     const authStatus = localStorage.getItem('isAuthenticated');
     const userEmail = localStorage.getItem('userEmail');
@@ -57,6 +62,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
     router.push('/login');
   };
+
+  // Prevent hydration mismatch by not rendering children until mounted
+  if (!mounted) {
+    return (
+      <AuthContext.Provider value={{ isAuthenticated: false, user: null, login, logout, loading: true }}>
+        {children}
+      </AuthContext.Provider>
+    );
+  }
 
   return (
     <AuthContext.Provider value={{ isAuthenticated, user, login, logout, loading }}>

@@ -8,9 +8,13 @@ import { Header } from '../components/Header';
 export default function DashboardPage() {
   const [user, setUser] = useState({ name: '', email: '' });
   const [loading, setLoading] = useState(true);
+  const [mounted, setMounted] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
+    // Mark as mounted to prevent hydration mismatch
+    setMounted(true);
+    
     // Check authentication
     const isAuthenticated = localStorage.getItem('isAuthenticated');
     if (!isAuthenticated) {
@@ -25,7 +29,8 @@ export default function DashboardPage() {
     setLoading(false);
   }, [router]);
 
-  if (loading) {
+  // Show loading state until mounted to prevent hydration mismatch
+  if (!mounted || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
