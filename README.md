@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mosaik - Modern Dashboard Application
+
+A beautiful and modern dashboard application built with Next.js 16, React 19, and Tailwind CSS.
+
+## Features
+
+- 🔐 **Authentication System**
+  - Beautiful login page
+  - User registration
+  - Session management with localStorage
+  - Protected routes
+
+- 📊 **Dashboard**
+  - Modern and responsive UI
+  - Statistics cards
+  - Recent activity feed
+  - Quick actions panel
+  - User profile management
+
+- 🎨 **UI/UX**
+  - Gradient backgrounds
+  - Dark mode support
+  - Smooth transitions and animations
+  - Mobile-responsive design
+  - Modern glassmorphism effects
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ installed
+- npm or yarn package manager
+
+### Installation
+
+1. Navigate to the project directory:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd ~/Mosaik
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies (already done):
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open your browser and navigate to:
+```
+http://localhost:3000
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+Mosaik/
+├── app/
+│   ├── components/
+│   │   └── AuthProvider.tsx    # Authentication context provider
+│   ├── dashboard/
+│   │   └── page.tsx           # Dashboard page
+│   ├── login/
+│   │   └── page.tsx           # Login page
+│   ├── register/
+│   │   └── page.tsx           # Register page
+│   ├── globals.css            # Global styles
+│   ├── layout.tsx             # Root layout
+│   └── page.tsx               # Home page (redirects)
+├── middleware.ts              # Next.js middleware
+├── next.config.ts             # Next.js configuration
+├── tailwind.config.ts         # Tailwind CSS configuration
+└── package.json               # Project dependencies
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
 
-## Deploy on Vercel
+## Technology Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Framework:** Next.js 16
+- **UI Library:** React 19
+- **Styling:** Tailwind CSS 4
+- **Language:** TypeScript
+- **Font:** Geist Sans & Geist Mono
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Authentication
+
+Currently using localStorage for demo purposes. For production:
+- Replace localStorage with secure HTTP-only cookies
+- Implement proper backend API
+- Add JWT token authentication
+- Implement refresh token mechanism
+- Add password encryption
+
+## Pages
+
+### Login (`/login`)
+- Email and password input
+- Remember me option
+- Forgot password link
+- Social login buttons (UI only)
+- Link to registration
+
+### Register (`/register`)
+- Full name input
+- Email and password fields
+- Password confirmation
+- Terms and conditions checkbox
+- Social registration buttons (UI only)
+- Link to login
+
+### Dashboard (`/dashboard`)
+- Protected route (requires authentication)
+- Statistics overview
+- Recent activity feed
+- Quick action buttons
+- User profile display
+- Logout functionality
+
+## Customization
+
+### Colors
+Modify the gradient colors in each page component or update Tailwind configuration.
+
+### Branding
+Replace the "M" logo with your own logo in:
+- `/app/login/page.tsx`
+- `/app/register/page.tsx`
+- `/app/dashboard/page.tsx`
+
+### Features
+Add new features by creating new pages in the `app` directory.
+
+## Security Notes
+
+⚠️ **Important:** This is a demo application. For production use:
+- Implement server-side authentication
+- Use secure session management
+- Add CSRF protection
+- Implement rate limiting
+- Use HTTPS only
+- Add input validation
+- Implement proper error handling
+- Add logging and monitoring
+
+## License
+
+This project is created for demonstration purposes.
+
+## Support
+
+For questions or issues, please refer to the Next.js documentation:
+- [Next.js Documentation](https://nextjs.org/docs)
+- [React Documentation](https://react.dev)
+- [Tailwind CSS Documentation](https://tailwindcss.com/docs)
